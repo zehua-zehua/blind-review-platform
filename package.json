@@ -1,0 +1,10 @@
+{
+  "name": "blind-review-platform",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "import": "python3 scripts/import_experiment.py sample-experiment.zip",
+    "start": "node server.mjs"
+  }
+}

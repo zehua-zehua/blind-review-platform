@@ -1,0 +1,257 @@
+{
+  "name": "AI图像生成盲测评审平台",
+  "version": 1,
+  "importedAt": "2026-06-08T03:20:16.594471+00:00",
+  "sourceZip": "sample-experiment.zip",
+  "purpose": "支持团队对五种 AI 图像生成策略进行看图、盲评、评分、留言和结论导出。",
+  "schemes": {
+    "A": {
+      "name": "方案 A",
+      "title": "模板提示词",
+      "scenario": "系统模板配色",
+      "complexity": "低",
+      "validation": "基础模板是否足够",
+      "strategy": "模板配色 / 提示词引导"
+    },
+    "B": {
+      "name": "方案 B",
+      "title": "模板提示词 + 参考图",
+      "scenario": "系统模板增强",
+      "complexity": "高",
+      "validation": "参考图是否带来显著收益",
+      "strategy": "模板配色 / 提示词 / 参考图引导"
+    },
+    "C": {
+      "name": "方案 C",
+      "title": "自定义色卡 + 提示词",
+      "scenario": "自定义色卡",
+      "complexity": "中",
+      "validation": "色卡 + 提示词是否有效",
+      "strategy": "自定义色卡 / 提示词引导"
+    },
+    "D": {
+      "name": "方案 D",
+      "title": "自定义色卡 + 简化提示",
+      "scenario": "自定义色卡简化版",
+      "complexity": "低",
+      "validation": "仅传颜色值是否够用",
+      "strategy": "自定义色卡 / 简化提示词"
+    },
+    "E": {
+      "name": "方案 E",
+      "title": "自由生成",
+      "scenario": "无配色约束",
+      "complexity": "最低",
+      "validation": "模型默认表现是否可靠",
+      "strategy": "自由生成"
+    }
+  },
+  "criteria": [
+    {
+      "key": "unity",
+      "label": "配色统一度",
+      "weight": 25,
+      "description": "画面是否有明确主色、辅助色、强调色；不同区域的颜色是否属于同一套视觉语言；有没有出现随机、割裂、拼贴感很强的颜色。"
+    },
+    {
+      "key": "hierarchy",
+      "label": "配色层级感",
+      "weight": 20,
+      "description": "颜色是否帮助用户快速理解主体、背景、重点内容和辅助说明；颜色是否建立了清晰的信息层级和阅读路径。"
+    },
+    {
+      "key": "semantic",
+      "label": "场景语义适配度",
+      "weight": 20,
+      "description": "配色是否符合当前场景的语义需求；不同场景需要不同的配色逻辑，如专业场景需稳重质感、流程场景需符合分级直觉、展示场景需温和亲和。"
+    },
+    {
+      "key": "aesthetic",
+      "label": "专业审美完成度",
+      "weight": 20,
+      "description": "配色是否具备专业感、产品展示感；是否避免廉价感、过曝、过饱和；是否有专业插图所需的克制感。"
+    },
+    {
+      "key": "interference",
+      "label": "配色干扰控制",
+      "weight": 15,
+      "description": "颜色是否对画面理解造成干扰；如颜色太多导致认知负担、高饱和颜色抢走注意力、背景色压过关键内容等。"
+    }
+  ],
+  "quickTags": [
+    "表达有风险",
+    "结构疑似错误",
+    "关系有误",
+    "逻辑有误",
+    "文字影响判断",
+    "构图影响判断",
+    "标注混乱",
+    "图片清晰度不足",
+    "色彩过度抢眼",
+    "色彩过于杂乱",
+    "色彩风格不统一",
+    "背景压过主体",
+    "重点不突出",
+    "场景感不匹配",
+    "配色有误导风险",
+    "最推荐上线",
+    "适合做案例",
+    "可接受但需优化",
+    "不建议上线",
+    "适合作为增强模式",
+    "仅适合作为实验样例",
+    "需要复测"
+  ],
+  "cases": [
+    {
+      "id": "case-01",
+      "caseNo": 1,
+      "title": "用例 1",
+      "prompt": "绘制一棵在春日阳光下盛开樱花的树",
+      "template": "经典学术",
+      "targetPalette": ["#E64B35", "#4DBBD5"],
+      "options": [
+        { "id": "case-01-option-01", "blindLabel": "方案 1", "scheme": "C", "schemeName": "方案 C", "schemeTitle": "自定义色卡 + 提示词", "strategy": "自定义色卡 / 提示词引导", "imageUrl": "/data/images/case-01-option-01.jpg", "sourceImageName": "case-01-C.jpg", "elapsedSeconds": 44.4, "palette": ["#E64B35", "#4DBBD5"], "paletteLabel": "自定义色卡", "status": "success", "model": "image-model-v1", "aspectRatio": "16:9", "imageSize": "4K", "promptTokens": 1245, "candidateTokens": 3820 },
+        { "id": "case-01-option-02", "blindLabel": "方案 2", "scheme": "A", "schemeName": "方案 A", "schemeTitle": "模板提示词", "strategy": "模板配色 / 提示词引导", "imageUrl": "/data/images/case-01-option-02.jpg", "sourceImageName": "case-01-A.jpg", "elapsedSeconds": 44.9, "palette": [], "paletteLabel": "默认配色", "status": "success", "model": "image-model-v1", "aspectRatio": "16:9", "imageSize": "4K", "promptTokens": 980, "candidateTokens": 3540 },
+        { "id": "case-01-option-03", "blindLabel": "方案 3", "scheme": "B", "schemeName": "方案 B", "schemeTitle": "模板提示词 + 参考图", "strategy": "模板配色 / 提示词 / 参考图引导", "imageUrl": "/data/images/case-01-option-03.jpg", "sourceImageName": "case-01-B.jpg", "elapsedSeconds": 31.4, "palette": [], "paletteLabel": "默认配色", "status": "success", "model": "image-model-v1", "aspectRatio": "16:9", "imageSize": "4K", "promptTokens": 1120, "candidateTokens": 4210 },
+        { "id": "case-01-option-04", "blindLabel": "方案 4", "scheme": "D", "schemeName": "方案 D", "schemeTitle": "自定义色卡 + 简化提示", "strategy": "自定义色卡 / 简化提示词", "imageUrl": "/data/images/case-01-option-04.jpg", "sourceImageName": "case-01-D.jpg", "elapsedSeconds": 120.5, "palette": [], "paletteLabel": "默认配色", "status": "success", "model": "image-model-v1", "aspectRatio": "16:9", "imageSize": "4K", "promptTokens": 680, "candidateTokens": 3150 },
+        { "id": "case-01-option-05", "blindLabel": "方案 5", "scheme": "E", "schemeName": "方案 E", "schemeTitle": "自由生成", "strategy": "自由生成", "imageUrl": "/data/images/case-01-option-05.jpg", "sourceImageName": "case-01-E.jpg", "elapsedSeconds": 46.3, "palette": ["#E64B35", "#4DBBD5"], "paletteLabel": "自定义色卡", "status": "success", "model": "image-model-v1", "aspectRatio": "16:9", "imageSize": "4K", "promptTokens": 420, "candidateTokens": 3680 }
+      ]
+    },
+    {
+      "id": "case-02",
+      "caseNo": 2,
+      "title": "用例 2",
+      "prompt": "画一只在月光下屋顶上行走的猫",
+      "template": "清新现代",
+      "targetPalette": ["#2B59FF", "#1CFF00", "#FF1E1E"],
+      "options": [
+        { "id": "case-02-option-01", "blindLabel": "方案 1", "scheme": "C", "schemeName": "方案 C", "schemeTitle": "自定义色卡 + 提示词", "strategy": "自定义色卡 / 提示词引导", "imageUrl": "/data/images/case-02-option-01.jpg", "sourceImageName": "case-02-C.jpg", "elapsedSeconds": 38.2, "palette": ["#2B59FF", "#1CFF00", "#FF1E1E"], "paletteLabel": "自定义色卡", "status": "success", "model": "image-model-v1", "aspectRatio": "16:9", "imageSize": "4K", "promptTokens": 1180, "candidateTokens": 3750 },
+        { "id": "case-02-option-02", "blindLabel": "方案 2", "scheme": "B", "schemeName": "方案 B", "schemeTitle": "模板提示词 + 参考图", "strategy": "模板配色 / 提示词 / 参考图引导", "imageUrl": "/data/images/case-02-option-02.jpg", "sourceImageName": "case-02-B.jpg", "elapsedSeconds": 52.1, "palette": [], "paletteLabel": "默认配色", "status": "success", "model": "image-model-v1", "aspectRatio": "16:9", "imageSize": "4K", "promptTokens": 1090, "candidateTokens": 4080 },
+        { "id": "case-02-option-03", "blindLabel": "方案 3", "scheme": "A", "schemeName": "方案 A", "schemeTitle": "模板提示词", "strategy": "模板配色 / 提示词引导", "imageUrl": "/data/images/case-02-option-03.jpg", "sourceImageName": "case-02-A.jpg", "elapsedSeconds": 29.8, "palette": [], "paletteLabel": "默认配色", "status": "success", "model": "image-model-v1", "aspectRatio": "16:9", "imageSize": "4K", "promptTokens": 950, "candidateTokens": 3420 },
+        { "id": "case-02-option-04", "blindLabel": "方案 4", "scheme": "E", "schemeName": "方案 E", "schemeTitle": "自由生成", "strategy": "自由生成", "imageUrl": "/data/images/case-02-option-04.jpg", "sourceImageName": "case-02-E.jpg", "elapsedSeconds": 98.4, "palette": [], "paletteLabel": "默认配色", "status": "success", "model": "image-model-v1", "aspectRatio": "16:9", "imageSize": "4K", "promptTokens": 380, "candidateTokens": 3290 },
+        { "id": "case-02-option-05", "blindLabel": "方案 5", "scheme": "D", "schemeName": "方案 D", "schemeTitle": "自定义色卡 + 简化提示", "strategy": "自定义色卡 / 简化提示词", "imageUrl": "/data/images/case-02-option-05.jpg", "sourceImageName": "case-02-D.jpg", "elapsedSeconds": 41.7, "palette": ["#2B59FF", "#1CFF00", "#FF1E1E"], "paletteLabel": "自定义色卡", "status": "success", "model": "image-model-v1", "aspectRatio": "16:9", "imageSize": "4K", "promptTokens": 710, "candidateTokens": 3610 }
+      ]
+    },
+    {
+      "id": "case-03",
+      "caseNo": 3,
+      "title": "用例 3",
+      "prompt": "生成一幅海边日出的水彩风景画",
+      "template": "清新现代",
+      "targetPalette": ["#FF6B35", "#004E89", "#F7C59F"],
+      "options": [
+        { "id": "case-03-option-01", "blindLabel": "方案 1", "scheme": "E", "schemeName": "方案 E", "schemeTitle": "自由生成", "strategy": "自由生成", "imageUrl": "/data/images/case-03-option-01.jpg", "sourceImageName": "case-03-E.jpg", "elapsedSeconds": 42.1, "palette": ["#FF6B35", "#004E89", "#F7C59F"], "paletteLabel": "自定义色卡", "status": "success", "model": "image-model-v1", "aspectRatio": "16:9", "imageSize": "4K", "promptTokens": 400, "candidateTokens": 3580 },
+        { "id": "case-03-option-02", "blindLabel": "方案 2", "scheme": "D", "schemeName": "方案 D", "schemeTitle": "自定义色卡 + 简化提示", "strategy": "自定义色卡 / 简化提示词", "imageUrl": "/data/images/case-03-option-02.jpg", "sourceImageName": "case-03-D.jpg", "elapsedSeconds": 55.3, "palette": [], "paletteLabel": "默认配色", "status": "success", "model": "image-model-v1", "aspectRatio": "16:9", "imageSize": "4K", "promptTokens": 690, "candidateTokens": 3890 },
+        { "id": "case-03-option-03", "blindLabel": "方案 3", "scheme": "C", "schemeName": "方案 C", "schemeTitle": "自定义色卡 + 提示词", "strategy": "自定义色卡 / 提示词引导", "imageUrl": "/data/images/case-03-option-03.jpg", "sourceImageName": "case-03-C.jpg", "elapsedSeconds": 35.7, "palette": [], "paletteLabel": "默认配色", "status": "success", "model": "image-model-v1", "aspectRatio": "16:9", "imageSize": "4K", "promptTokens": 1210, "candidateTokens": 3640 },
+        { "id": "case-03-option-04", "blindLabel": "方案 4", "scheme": "A", "schemeName": "方案 A", "schemeTitle": "模板提示词", "strategy": "模板配色 / 提示词引导", "imageUrl": "/data/images/case-03-option-04.jpg", "sourceImageName": "case-03-A.jpg", "elapsedSeconds": 110.2, "palette": [], "paletteLabel": "默认配色", "status": "success", "model": "image-model-v1", "aspectRatio": "16:9", "imageSize": "4K", "promptTokens": 960, "candidateTokens": 3370 },
+        { "id": "case-03-option-05", "blindLabel": "方案 5", "scheme": "B", "schemeName": "方案 B", "schemeTitle": "模板提示词 + 参考图", "strategy": "模板配色 / 提示词 / 参考图引导", "imageUrl": "/data/images/case-03-option-05.jpg", "sourceImageName": "case-03-B.jpg", "elapsedSeconds": 48.9, "palette": ["#FF6B35", "#004E89", "#F7C59F"], "paletteLabel": "自定义色卡", "status": "success", "model": "image-model-v1", "aspectRatio": "16:9", "imageSize": "4K", "promptTokens": 1130, "candidateTokens": 4150 }
+      ]
+    },
+    {
+      "id": "case-04",
+      "caseNo": 4,
+      "title": "用例 4",
+      "prompt": "展示城市交通高峰期的鸟瞰视图",
+      "template": "经典学术",
+      "targetPalette": ["#FF8C42", "#2EC4B6", "#3D3D3D"],
+      "options": [
+        { "id": "case-04-option-01", "blindLabel": "方案 1", "scheme": "B", "schemeName": "方案 B", "schemeTitle": "模板提示词 + 参考图", "strategy": "模板配色 / 提示词 / 参考图引导", "imageUrl": "/data/images/case-04-option-01.jpg", "sourceImageName": "case-04-B.jpg", "elapsedSeconds": 50.3, "palette": ["#FF8C42", "#2EC4B6", "#3D3D3D"], "paletteLabel": "自定义色卡", "status": "success", "model": "image-model-v1", "aspectRatio": "16:9", "imageSize": "4K", "promptTokens": 1100, "candidateTokens": 4020 },
+        { "id": "case-04-option-02", "blindLabel": "方案 2", "scheme": "E", "schemeName": "方案 E", "schemeTitle": "自由生成", "strategy": "自由生成", "imageUrl": "/data/images/case-04-option-02.jpg", "sourceImageName": "case-04-E.jpg", "elapsedSeconds": 47.8, "palette": [], "paletteLabel": "默认配色", "status": "success", "model": "image-model-v1", "aspectRatio": "16:9", "imageSize": "4K", "promptTokens": 410, "candidateTokens": 3720 },
+        { "id": "case-04-option-03", "blindLabel": "方案 3", "scheme": "D", "schemeName": "方案 D", "schemeTitle": "自定义色卡 + 简化提示", "strategy": "自定义色卡 / 简化提示词", "imageUrl": "/data/images/case-04-option-03.jpg", "sourceImageName": "case-04-D.jpg", "elapsedSeconds": 33.2, "palette": [], "paletteLabel": "默认配色", "status": "success", "model": "image-model-v1", "aspectRatio": "16:9", "imageSize": "4K", "promptTokens": 700, "candidateTokens": 3480 },
+        { "id": "case-04-option-04", "blindLabel": "方案 4", "scheme": "C", "schemeName": "方案 C", "schemeTitle": "自定义色卡 + 提示词", "strategy": "自定义色卡 / 提示词引导", "imageUrl": "/data/images/case-04-option-04.jpg", "sourceImageName": "case-04-C.jpg", "elapsedSeconds": 105.6, "palette": [], "paletteLabel": "默认配色", "status": "success", "model": "image-model-v1", "aspectRatio": "16:9", "imageSize": "4K", "promptTokens": 1190, "candidateTokens": 3950 },
+        { "id": "case-04-option-05", "blindLabel": "方案 5", "scheme": "A", "schemeName": "方案 A", "schemeTitle": "模板提示词", "strategy": "模板配色 / 提示词引导", "imageUrl": "/data/images/case-04-option-05.jpg", "sourceImageName": "case-04-A.jpg", "elapsedSeconds": 39.1, "palette": ["#FF8C42", "#2EC4B6", "#3D3D3D"], "paletteLabel": "自定义色卡", "status": "success", "model": "image-model-v1", "aspectRatio": "16:9", "imageSize": "4K", "promptTokens": 970, "candidateTokens": 3560 }
+      ]
+    },
+    {
+      "id": "case-05",
+      "caseNo": 5,
+      "title": "用例 5",
+      "prompt": "绘制一座未来城市的科幻天际线",
+      "template": "经典学术",
+      "targetPalette": ["#7B2D8E", "#00D4FF", "#FFD700"],
+      "options": [
+        { "id": "case-05-option-01", "blindLabel": "方案 1", "scheme": "A", "schemeName": "方案 A", "schemeTitle": "模板提示词", "strategy": "模板配色 / 提示词引导", "imageUrl": "/data/images/case-05-option-01.jpg", "sourceImageName": "case-05-A.jpg", "elapsedSeconds": 55.8, "palette": ["#7B2D8E", "#00D4FF", "#FFD700"], "paletteLabel": "自定义色卡", "status": "success", "model": "image-model-v1", "aspectRatio": "16:9", "imageSize": "4K", "promptTokens": 990, "candidateTokens": 3870 },
+        { "id": "case-05-option-02", "blindLabel": "方案 2", "scheme": "C", "schemeName": "方案 C", "schemeTitle": "自定义色卡 + 提示词", "strategy": "自定义色卡 / 提示词引导", "imageUrl": "/data/images/case-05-option-02.jpg", "sourceImageName": "case-05-C.jpg", "elapsedSeconds": 49.2, "palette": [], "paletteLabel": "默认配色", "status": "success", "model": "image-model-v1", "aspectRatio": "16:9", "imageSize": "4K", "promptTokens": 1220, "candidateTokens": 3690 },
+        { "id": "case-05-option-03", "blindLabel": "方案 3", "scheme": "E", "schemeName": "方案 E", "schemeTitle": "自由生成", "strategy": "自由生成", "imageUrl": "/data/images/case-05-option-03.jpg", "sourceImageName": "case-05-E.jpg", "elapsedSeconds": 37.5, "palette": [], "paletteLabel": "默认配色", "status": "success", "model": "image-model-v1", "aspectRatio": "16:9", "imageSize": "4K", "promptTokens": 390, "candidateTokens": 3510 },
+        { "id": "case-05-option-04", "blindLabel": "方案 4", "scheme": "B", "schemeName": "方案 B", "schemeTitle": "模板提示词 + 参考图", "strategy": "模板配色 / 提示词 / 参考图引导", "imageUrl": "/data/images/case-05-option-04.jpg", "sourceImageName": "case-05-B.jpg", "elapsedSeconds": 115.3, "palette": [], "paletteLabel": "默认配色", "status": "success", "model": "image-model-v1", "aspectRatio": "16:9", "imageSize": "4K", "promptTokens": 1080, "candidateTokens": 4320 },
+        { "id": "case-05-option-05", "blindLabel": "方案 5", "scheme": "D", "schemeName": "方案 D", "schemeTitle": "自定义色卡 + 简化提示", "strategy": "自定义色卡 / 简化提示词", "imageUrl": "/data/images/case-05-option-05.jpg", "sourceImageName": "case-05-D.jpg", "elapsedSeconds": 44.6, "palette": ["#7B2D8E", "#00D4FF", "#FFD700"], "paletteLabel": "自定义色卡", "status": "success", "model": "image-model-v1", "aspectRatio": "16:9", "imageSize": "4K", "promptTokens": 720, "candidateTokens": 3740 }
+      ]
+    },
+    {
+      "id": "case-06",
+      "caseNo": 6,
+      "title": "用例 6",
+      "prompt": "画一个充满各种水果和蔬菜的市场摊位",
+      "template": "清新现代",
+      "targetPalette": ["#FF6347", "#32CD32", "#FFD700"],
+      "options": [
+        { "id": "case-06-option-01", "blindLabel": "方案 1", "scheme": "D", "schemeName": "方案 D", "schemeTitle": "自定义色卡 + 简化提示", "strategy": "自定义色卡 / 简化提示词", "imageUrl": "/data/images/case-06-option-01.jpg", "sourceImageName": "case-06-D.jpg", "elapsedSeconds": 41.2, "palette": ["#FF6347", "#32CD32", "#FFD700"], "paletteLabel": "自定义色卡", "status": "success", "model": "image-model-v1", "aspectRatio": "16:9", "imageSize": "4K", "promptTokens": 680, "candidateTokens": 3480 },
+        { "id": "case-06-option-02", "blindLabel": "方案 2", "scheme": "B", "schemeName": "方案 B", "schemeTitle": "模板提示词 + 参考图", "strategy": "模板配色 / 提示词 / 参考图引导", "imageUrl": "/data/images/case-06-option-02.jpg", "sourceImageName": "case-06-B.jpg", "elapsedSeconds": 53.7, "palette": [], "paletteLabel": "默认配色", "status": "success", "model": "image-model-v1", "aspectRatio": "16:9", "imageSize": "4K", "promptTokens": 1070, "candidateTokens": 4110 },
+        { "id": "case-06-option-03", "blindLabel": "方案 3", "scheme": "E", "schemeName": "方案 E", "schemeTitle": "自由生成", "strategy": "自由生成", "imageUrl": "/data/images/case-06-option-03.jpg", "sourceImageName": "case-06-E.jpg", "elapsedSeconds": 28.9, "palette": [], "paletteLabel": "默认配色", "status": "success", "model": "image-model-v1", "aspectRatio": "16:9", "imageSize": "4K", "promptTokens": 400, "candidateTokens": 3350 },
+        { "id": "case-06-option-04", "blindLabel": "方案 4", "scheme": "A", "schemeName": "方案 A", "schemeTitle": "模板提示词", "strategy": "模板配色 / 提示词引导", "imageUrl": "/data/images/case-06-option-04.jpg", "sourceImageName": "case-06-A.jpg", "elapsedSeconds": 99.4, "palette": [], "paletteLabel": "默认配色", "status": "success", "model": "image-model-v1", "aspectRatio": "16:9", "imageSize": "4K", "promptTokens": 940, "candidateTokens": 3820 },
+        { "id": "case-06-option-05", "blindLabel": "方案 5", "scheme": "C", "schemeName": "方案 C", "schemeTitle": "自定义色卡 + 提示词", "strategy": "自定义色卡 / 提示词引导", "imageUrl": "/data/images/case-06-option-05.jpg", "sourceImageName": "case-06-C.jpg", "elapsedSeconds": 45.8, "palette": ["#FF6347", "#32CD32", "#FFD700"], "paletteLabel": "自定义色卡", "status": "success", "model": "image-model-v1", "aspectRatio": "16:9", "imageSize": "4K", "promptTokens": 1200, "candidateTokens": 3970 }
+      ]
+    },
+    {
+      "id": "case-07",
+      "caseNo": 7,
+      "title": "用例 7",
+      "prompt": "生成一张深海珊瑚礁生态系统的插图",
+      "template": "清新现代",
+      "targetPalette": ["#006994", "#FF6B6B", "#40E0D0"],
+      "options": [
+        { "id": "case-07-option-01", "blindLabel": "方案 1", "scheme": "B", "schemeName": "方案 B", "schemeTitle": "模板提示词 + 参考图", "strategy": "模板配色 / 提示词 / 参考图引导", "imageUrl": "/data/images/case-07-option-01.jpg", "sourceImageName": "case-07-B.jpg", "elapsedSeconds": 48.5, "palette": ["#006994", "#FF6B6B", "#40E0D0"], "paletteLabel": "自定义色卡", "status": "success", "model": "image-model-v1", "aspectRatio": "16:9", "imageSize": "4K", "promptTokens": 1110, "candidateTokens": 4050 },
+        { "id": "case-07-option-02", "blindLabel": "方案 2", "scheme": "A", "schemeName": "方案 A", "schemeTitle": "模板提示词", "strategy": "模板配色 / 提示词引导", "imageUrl": "/data/images/case-07-option-02.jpg", "sourceImageName": "case-07-A.jpg", "elapsedSeconds": 51.3, "palette": [], "paletteLabel": "默认配色", "status": "success", "model": "image-model-v1", "aspectRatio": "16:9", "imageSize": "4K", "promptTokens": 970, "candidateTokens": 3680 },
+        { "id": "case-07-option-03", "blindLabel": "方案 3", "scheme": "D", "schemeName": "方案 D", "schemeTitle": "自定义色卡 + 简化提示", "strategy": "自定义色卡 / 简化提示词", "imageUrl": "/data/images/case-07-option-03.jpg", "sourceImageName": "case-07-D.jpg", "elapsedSeconds": 36.1, "palette": [], "paletteLabel": "默认配色", "status": "success", "model": "image-model-v1", "aspectRatio": "16:9", "imageSize": "4K", "promptTokens": 690, "candidateTokens": 3420 },
+        { "id": "case-07-option-04", "blindLabel": "方案 4", "scheme": "E", "schemeName": "方案 E", "schemeTitle": "自由生成", "strategy": "自由生成", "imageUrl": "/data/images/case-07-option-04.jpg", "sourceImageName": "case-07-E.jpg", "elapsedSeconds": 108.7, "palette": [], "paletteLabel": "默认配色", "status": "success", "model": "image-model-v1", "aspectRatio": "16:9", "imageSize": "4K", "promptTokens": 410, "candidateTokens": 3910 },
+        { "id": "case-07-option-05", "blindLabel": "方案 5", "scheme": "C", "schemeName": "方案 C", "schemeTitle": "自定义色卡 + 提示词", "strategy": "自定义色卡 / 提示词引导", "imageUrl": "/data/images/case-07-option-05.jpg", "sourceImageName": "case-07-C.jpg", "elapsedSeconds": 43.2, "palette": ["#006994", "#FF6B6B", "#40E0D0"], "paletteLabel": "自定义色卡", "status": "success", "model": "image-model-v1", "aspectRatio": "16:9", "imageSize": "4K", "promptTokens": 1230, "candidateTokens": 3790 }
+      ]
+    },
+    {
+      "id": "case-08",
+      "caseNo": 8,
+      "title": "用例 8",
+      "prompt": "画一幅秋日森林中落叶纷飞的小径",
+      "template": "经典学术",
+      "targetPalette": ["#D2691E", "#8B4513", "#FFD700"],
+      "options": [
+        { "id": "case-08-option-01", "blindLabel": "方案 1", "scheme": "E", "schemeName": "方案 E", "schemeTitle": "自由生成", "strategy": "自由生成", "imageUrl": "/data/images/case-08-option-01.jpg", "sourceImageName": "case-08-E.jpg", "elapsedSeconds": 39.7, "palette": ["#D2691E", "#8B4513", "#FFD700"], "paletteLabel": "自定义色卡", "status": "success", "model": "image-model-v1", "aspectRatio": "16:9", "imageSize": "4K", "promptTokens": 390, "candidateTokens": 3540 },
+        { "id": "case-08-option-02", "blindLabel": "方案 2", "scheme": "D", "schemeName": "方案 D", "schemeTitle": "自定义色卡 + 简化提示", "strategy": "自定义色卡 / 简化提示词", "imageUrl": "/data/images/case-08-option-02.jpg", "sourceImageName": "case-08-D.jpg", "elapsedSeconds": 46.4, "palette": [], "paletteLabel": "默认配色", "status": "success", "model": "image-model-v1", "aspectRatio": "16:9", "imageSize": "4K", "promptTokens": 700, "candidateTokens": 3760 },
+        { "id": "case-08-option-03", "blindLabel": "方案 3", "scheme": "B", "schemeName": "方案 B", "schemeTitle": "模板提示词 + 参考图", "strategy": "模板配色 / 提示词 / 参考图引导", "imageUrl": "/data/images/case-08-option-03.jpg", "sourceImageName": "case-08-B.jpg", "elapsedSeconds": 32.8, "palette": [], "paletteLabel": "默认配色", "status": "success", "model": "image-model-v1", "aspectRatio": "16:9", "imageSize": "4K", "promptTokens": 1080, "candidateTokens": 3490 },
+        { "id": "case-08-option-04", "blindLabel": "方案 4", "scheme": "C", "schemeName": "方案 C", "schemeTitle": "自定义色卡 + 提示词", "strategy": "自定义色卡 / 提示词引导", "imageUrl": "/data/images/case-08-option-04.jpg", "sourceImageName": "case-08-C.jpg", "elapsedSeconds": 102.1, "palette": [], "paletteLabel": "默认配色", "status": "success", "model": "image-model-v1", "aspectRatio": "16:9", "imageSize": "4K", "promptTokens": 1200, "candidateTokens": 3880 },
+        { "id": "case-08-option-05", "blindLabel": "方案 5", "scheme": "A", "schemeName": "方案 A", "schemeTitle": "模板提示词", "strategy": "模板配色 / 提示词引导", "imageUrl": "/data/images/case-08-option-05.jpg", "sourceImageName": "case-08-A.jpg", "elapsedSeconds": 47.5, "palette": ["#D2691E", "#8B4513", "#FFD700"], "paletteLabel": "自定义色卡", "status": "success", "model": "image-model-v1", "aspectRatio": "16:9", "imageSize": "4K", "promptTokens": 960, "candidateTokens": 3650 }
+      ]
+    },
+    {
+      "id": "case-09",
+      "caseNo": 9,
+      "title": "用例 9",
+      "prompt": "展示一座日式禅意花园的宁静场景",
+      "template": "清新现代",
+      "targetPalette": ["#2E8B57", "#F5F5DC", "#808080"],
+      "options": [
+        { "id": "case-09-option-01", "blindLabel": "方案 1", "scheme": "A", "schemeName": "方案 A", "schemeTitle": "模板提示词", "strategy": "模板配色 / 提示词引导", "imageUrl": "/data/images/case-09-option-01.jpg", "sourceImageName": "case-09-A.jpg", "elapsedSeconds": 43.6, "palette": ["#2E8B57", "#F5F5DC", "#808080"], "paletteLabel": "自定义色卡", "status": "success", "model": "image-model-v1", "aspectRatio": "16:9", "imageSize": "4K", "promptTokens": 980, "candidateTokens": 3620 },
+        { "id": "case-09-option-02", "blindLabel": "方案 2", "scheme": "C", "schemeName": "方案 C", "schemeTitle": "自定义色卡 + 提示词", "strategy": "自定义色卡 / 提示词引导", "imageUrl": "/data/images/case-09-option-02.jpg", "sourceImageName": "case-09-C.jpg", "elapsedSeconds": 58.2, "palette": [], "paletteLabel": "默认配色", "status": "success", "model": "image-model-v1", "aspectRatio": "16:9", "imageSize": "4K", "promptTokens": 1210, "candidateTokens": 3980 },
+        { "id": "case-09-option-03", "blindLabel": "方案 3", "scheme": "E", "schemeName": "方案 E", "schemeTitle": "自由生成", "strategy": "自由生成", "imageUrl": "/data/images/case-09-option-03.jpg", "sourceImageName": "case-09-E.jpg", "elapsedSeconds": 34.5, "palette": [], "paletteLabel": "默认配色", "status": "success", "model": "image-model-v1", "aspectRatio": "16:9", "imageSize": "4K", "promptTokens": 400, "candidateTokens": 3410 },
+        { "id": "case-09-option-04", "blindLabel": "方案 4", "scheme": "B", "schemeName": "方案 B", "schemeTitle": "模板提示词 + 参考图", "strategy": "模板配色 / 提示词 / 参考图引导", "imageUrl": "/data/images/case-09-option-04.jpg", "sourceImageName": "case-09-B.jpg", "elapsedSeconds": 112.8, "palette": [], "paletteLabel": "默认配色", "status": "success", "model": "image-model-v1", "aspectRatio": "16:9", "imageSize": "4K", "promptTokens": 1090, "candidateTokens": 4280 },
+        { "id": "case-09-option-05", "blindLabel": "方案 5", "scheme": "D", "schemeName": "方案 D", "schemeTitle": "自定义色卡 + 简化提示", "strategy": "自定义色卡 / 简化提示词", "imageUrl": "/data/images/case-09-option-05.jpg", "sourceImageName": "case-09-D.jpg", "elapsedSeconds": 40.9, "palette": ["#2E8B57", "#F5F5DC", "#808080"], "paletteLabel": "自定义色卡", "status": "success", "model": "image-model-v1", "aspectRatio": "16:9", "imageSize": "4K", "promptTokens": 710, "candidateTokens": 3570 }
+      ]
+    },
+    {
+      "id": "case-10",
+      "caseNo": 10,
+      "title": "用例 10",
+      "prompt": "画一个温馨的咖啡馆室内场景",
+      "template": "经典学术",
+      "targetPalette": ["#8B4513", "#DEB887", "#2F4F4F"],
+      "options": [
+        { "id": "case-10-option-01", "blindLabel": "方案 1", "scheme": "D", "schemeName": "方案 D", "schemeTitle": "自定义色卡 + 简化提示", "strategy": "自定义色卡 / 简化提示词", "imageUrl": "/data/images/case-10-option-01.jpg", "sourceImageName": "case-10-D.jpg", "elapsedSeconds": 46.1, "palette": ["#8B4513", "#DEB887", "#2F4F4F"], "paletteLabel": "自定义色卡", "status": "success", "model": "image-model-v1", "aspectRatio": "16:9", "imageSize": "4K", "promptTokens": 690, "candidateTokens": 3610 },
+        { "id": "case-10-option-02", "blindLabel": "方案 2", "scheme": "E", "schemeName": "方案 E", "schemeTitle": "自由生成", "strategy": "自由生成", "imageUrl": "/data/images/case-10-option-02.jpg", "sourceImageName": "case-10-E.jpg", "elapsedSeconds": 50.8, "palette": [], "paletteLabel": "默认配色", "status": "success", "model": "image-model-v1", "aspectRatio": "16:9", "imageSize": "4K", "promptTokens": 410, "candidateTokens": 3850 },
+        { "id": "case-10-option-03", "blindLabel": "方案 3", "scheme": "A", "schemeName": "方案 A", "schemeTitle": "模板提示词", "strategy": "模板配色 / 提示词引导", "imageUrl": "/data/images/case-10-option-03.jpg", "sourceImageName": "case-10-A.jpg", "elapsedSeconds": 30.4, "palette": [], "paletteLabel": "默认配色", "status": "success", "model": "image-model-v1", "aspectRatio": "16:9", "imageSize": "4K", "promptTokens": 970, "candidateTokens": 3380 },
+        { "id": "case-10-option-04", "blindLabel": "方案 4", "scheme": "C", "schemeName": "方案 C", "schemeTitle": "自定义色卡 + 提示词", "strategy": "自定义色卡 / 提示词引导", "imageUrl": "/data/images/case-10-option-04.jpg", "sourceImageName": "case-10-C.jpg", "elapsedSeconds": 118.6, "palette": [], "paletteLabel": "默认配色", "status": "success", "model": "image-model-v1", "aspectRatio": "16:9", "imageSize": "4K", "promptTokens": 1220, "candidateTokens": 4150 },
+        { "id": "case-10-option-05", "blindLabel": "方案 5", "scheme": "B", "schemeName": "方案 B", "schemeTitle": "模板提示词 + 参考图", "strategy": "模板配色 / 提示词 / 参考图引导", "imageUrl": "/data/images/case-10-option-05.jpg", "sourceImageName": "case-10-B.jpg", "elapsedSeconds": 42.3, "palette": ["#8B4513", "#DEB887", "#2F4F4F"], "paletteLabel": "自定义色卡", "status": "success", "model": "image-model-v1", "aspectRatio": "16:9", "imageSize": "4K", "promptTokens": 1100, "candidateTokens": 3720 }
+      ]
+    }
+  ]
+}
